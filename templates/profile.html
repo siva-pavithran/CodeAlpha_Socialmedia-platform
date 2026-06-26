@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="profile-header">
+    <h2>{{ profile_user.username }}</h2>
+    <p>{{ profile_user.bio }}</p>
+    <p>Followers: {{ follower_count }} | Following: {{ following_count }}</p>
+
+    {% if viewer and viewer.id != profile_user.id %}
+        {% if is_following %}
+        <form action="{{ url_for('unfollow', user_id=profile_user.id) }}" method="post">
+            <button type="submit" class="btn">Unfollow</button>
+        </form>
+        {% else %}
+        <form action="{{ url_for('follow', user_id=profile_user.id) }}" method="post">
+            <button type="submit" class="btn">Follow</button>
+        </form>
+        {% endif %}
+    {% endif %}
+</div>
+
+<h3>Posts</h3>
+{% for p in posts %}
+<div class="post-card">
+    <div class="post-header">
+        <span class="timestamp">{{ p.created_at }}</span>
+    </div>
+    <p>{{ p.content }}</p>
+</div>
+{% else %}
+<p>No posts yet.</p>
+{% endfor %}
+{% endblock %}
